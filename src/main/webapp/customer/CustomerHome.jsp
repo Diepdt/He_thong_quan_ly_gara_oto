@@ -34,8 +34,25 @@
     <h2>Customer Home</h2>
 
     <div class="info">
-        <p><strong>Name:</strong> <%= customer.getFullname() %></p>
-        <p><strong>Phone number:</strong> <%= customer.getPhoneNumber() %></p>
+        <div style="margin-bottom: 10px;">
+            <span class="label">Fullname:</span>
+            <span><%= customer.getFullname() %></span>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <span class="label">Phone:</span>
+            <span><%= customer.getPhoneNumber() %></span>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <span class="label">Email:</span>
+            <span><%= customer.getEmail() %></span>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <span class="label">Address:</span>
+            <span><%= customer.getAddress() %></span>
+        </div>
     </div>
 
     <a href="#" class="btn">Add appointment</a>

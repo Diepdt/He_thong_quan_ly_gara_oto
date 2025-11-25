@@ -52,7 +52,6 @@
     alert("<%= msg %>");
 </script>
 <%
-        // Xóa message để refresh trang không hiện lại
         session.removeAttribute("message");
     }
 %>
@@ -60,8 +59,25 @@
     <h2>Salesperson home</h2>
 
     <div class="info">
-        <span class="label">Salesperson</span>
-        <span><%= salesperson.getFullname() %></span>
+        <div style="margin-bottom: 10px;">
+            <span class="label">Fullname:</span>
+            <span><%= salesperson.getFullname() %></span>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <span class="label">Phone:</span>
+            <span><%= salesperson.getPhoneNumber() %></span>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <span class="label">Email:</span>
+            <span><%= salesperson.getEmail() %></span>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <span class="label">Address:</span>
+            <span><%= salesperson.getAddress() %></span>
+        </div>
     </div>
 
     <a href="ManageCar.jsp" class="button">Manage car</a>

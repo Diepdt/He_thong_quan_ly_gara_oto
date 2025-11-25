@@ -54,11 +54,11 @@
 
     <div class="form-group">
         <label>Customer Name:</label>
-        <input type="text" id="fullname" readonly placeholder="Tự động điền...">
+        <input type="text" id="fullname" readonly >
     </div>
     <div class="form-group">
         <label>Address:</label>
-        <input type="text" id="address" readonly placeholder="Tự động điền...">
+        <input type="text" id="address" readonly placeholder="">
     </div>
 
     <div class="form-group">

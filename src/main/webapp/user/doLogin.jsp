@@ -33,10 +33,6 @@
             if (customer != null) {
                 session.setAttribute("customer", customer);
                 response.sendRedirect(request.getContextPath() + "/customer/CustomerHome.jsp");
-            } else {
-                // 3. Tài khoản tồn tại nhưng không thuộc nhóm nào (Admin hoặc lỗi dữ liệu)
-                request.setAttribute("error", "Tài khoản không có quyền truy cập.");
-                request.getRequestDispatcher("/user/Login.jsp").forward(request, response);
             }
         }
 

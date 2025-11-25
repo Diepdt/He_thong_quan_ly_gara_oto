@@ -7,7 +7,7 @@
 <%
     request.setCharacterEncoding("UTF-8");
 
-    // Xử lý api tìm kiếm (AJAX)
+    // Xử lý tìm kiếm khách hàng theo sđt
     String action = request.getParameter("action");
 
     if ("search".equals(action)) {
@@ -35,7 +35,6 @@
     }
 
     // xử lý form thêm xe
-
     String phoneNumber = request.getParameter("phoneNumber");
     String licensePlate = request.getParameter("licensePlate");
     String model = request.getParameter("model");
@@ -75,7 +74,7 @@
 
             carDAO.addCar(newCar, customer.getUserId());
 
-//             Thành công
+//            Thành công
             session.setAttribute("message", "Thêm xe thành công!");
             response.sendRedirect("SalespersonHome.jsp");
         }

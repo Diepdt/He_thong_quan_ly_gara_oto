@@ -3,6 +3,8 @@ package dao;
 import model.Car;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CarDAO extends DAO {
 
@@ -41,5 +43,26 @@ public class CarDAO extends DAO {
             System.out.println("LỖI SQL KHI THÊM XE: " + e.getMessage());
             return false;
         }
+    }
+    // Lấy danh sách xe
+    public List<Car> getAllCars() {
+        List<Car> list = new ArrayList<>();
+        String sql = "SELECT * FROM tblcar";
+
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Car c = new Car();
+                c.setCarId(rs.getInt("carId"));
+                c.setLicensePlate(rs.getString("licensePlate"));
+                c.setModel(rs.getString("model"));
+                c.setStatus(rs.getString("status"));
+
+                list.add(c);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
     }
 }
