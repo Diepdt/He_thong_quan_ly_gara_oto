@@ -3,7 +3,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Đăng nhập</title>
+    <title>Login</title>
     <style>
         body { font-family: Arial, sans-serif; display: grid; place-items: center; min-height: 80vh; }
         form { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }

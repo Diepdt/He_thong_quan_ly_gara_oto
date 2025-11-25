@@ -5,22 +5,21 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DAO {
-    // Biến kết nối dùng chung
     public static Connection con;
 
     public DAO() {
         if (con == null) {
-            // 1. Cấu hình thông tin MySQL
+            // Cấu hình thông tin MySQL
             String dbName = "gara_db";
             String dbUser = "root";
-            String dbPass = "123456"; // Mật khẩu MySQL của bạn
+            String dbPass = "123456";
             String dbUrl = "jdbc:mysql://localhost:3306/" + dbName + "?useSSL=false&allowPublicKeyRetrieval=true";
 
             try {
-                // 2. Load Driver MySQL
+                // Load Driver MySQL
                 Class.forName("com.mysql.cj.jdbc.Driver");
 
-                // 3. Tạo kết nối
+                // Tạo kết nối
                 con = DriverManager.getConnection(dbUrl, dbUser, dbPass);
             } catch (ClassNotFoundException e) {
                 e.printStackTrace();

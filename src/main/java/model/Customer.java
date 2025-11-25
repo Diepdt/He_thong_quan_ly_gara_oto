@@ -5,7 +5,6 @@ import java.util.List;
 
 public class Customer extends User {
 
-    // Theo biểu đồ thiết kế, Customer có danh sách các xe (car: Car[])
     private List<Car> cars = new ArrayList<>();
 
     public Customer() {

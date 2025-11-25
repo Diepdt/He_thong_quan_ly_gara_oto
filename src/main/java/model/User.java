@@ -1,6 +1,5 @@
 package model;
 
-// Lớp User dựa trên thiết kế lớp thực thể [cite: 504] và CSDL
 public class User {
     private int userId;
     private String username;
@@ -10,11 +9,9 @@ public class User {
     private String phoneNumber;
     private String email;
 
-    // Constructor rỗng
     public User() {
     }
 
-    // Constructor dùng cho chức năng login [cite: 587]
     public User(String username, String password) {
         this.username = username;
         this.password = password;

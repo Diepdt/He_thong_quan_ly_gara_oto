@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <title>Thêm xe mới</title>
     <style>
-        /* (Giữ nguyên phần CSS của bạn như cũ) */
         body { font-family: Arial, sans-serif; display: flex; justify-content: center; padding-top: 50px; }
         form { border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 400px; }
         .form-group { margin-bottom: 15px; }
@@ -21,7 +20,6 @@
         function findCustomer() {
             var phone = document.getElementById("phoneNumber").value;
             if(phone.trim().length > 0) {
-                // SỬA Ở ĐÂY: Gọi về doAddCar.jsp với action=search
                 fetch('doAddCar.jsp?action=search&phoneNumber=' + phone)
                     .then(response => response.json())
                     .then(data => {
@@ -65,7 +63,7 @@
 
     <div class="form-group">
         <label>License plate:</label>
-        <input type="text" name="licensePlate" required placeholder="Ví dụ: 30A-123.45">
+        <input type="text" name="licensePlate">
     </div>
 
     <div class="form-group">
@@ -73,7 +71,7 @@
         <input type="text" name="model" required>
     </div>
 
-    <input type="hidden" name="status" value="active">
+    <input type="hidden" name="status" value="Chưa đặt lịch">
 
     <button type="submit" class="btn-submit">Save</button>
     <a href="ManageCar.jsp" class="btn-cancel">Cancel</a>

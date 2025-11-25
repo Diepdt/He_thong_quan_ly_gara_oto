@@ -12,13 +12,10 @@ public class CustomerDAO extends DAO {
         super();
     }
 
-    /**
-     * 1. Hàm dùng cho chức năng ĐĂNG NHẬP (Login)
-     * Kiểm tra xem User đã đăng nhập có phải là Customer không
-     */
+    // Kiểm tra xem User đã đăng nhập có phải là Customer không
     public Customer getCustomer(User user) {
         Customer customer = null;
-        String sql = "SELECT * FROM tblcustomer WHERE userId = ?"; // Giả sử khóa ngoại là userId
+        String sql = "SELECT * FROM tblcustomer WHERE userId = ?";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, user.getUserId());
@@ -26,15 +23,13 @@ public class CustomerDAO extends DAO {
 
             if (rs.next()) {
                 customer = new Customer();
-                // Copy thông tin từ User sang
+
                 customer.setUserId(user.getUserId());
                 customer.setUsername(user.getUsername());
                 customer.setFullname(user.getFullname());
                 customer.setAddress(user.getAddress());
                 customer.setPhoneNumber(user.getPhoneNumber());
                 customer.setEmail(user.getEmail());
-
-                // Set các thuộc tính riêng nếu có
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -42,13 +37,9 @@ public class CustomerDAO extends DAO {
         return customer;
     }
 
-    /**
-     * 2. Hàm dùng cho chức năng THÊM XE (Add Car)
-     * Tìm khách hàng dựa trên số điện thoại nhập vào form
-     */
+    // Tìm khách hàng dựa trên số điện thoại
     public Customer getCustomerByPhone(String phoneNumber) {
         Customer customer = null;
-        // Join 2 bảng để lấy đầy đủ thông tin User + Customer
         String sql = "SELECT * FROM tbluser u JOIN tblcustomer c ON u.userId = c.userId WHERE u.phoneNumber = ?";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {

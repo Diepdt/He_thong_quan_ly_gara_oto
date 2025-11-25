@@ -4,7 +4,7 @@ public class Car {
     private int carId;
     private String licensePlate;
     private String model;
-    private String status; // Ví dụ: "Đang sửa", "Đang sử dụng"
+    private String status;
 
     public Car() {
     }

@@ -10,10 +10,7 @@ public class CarDAO extends DAO {
         super();
     }
 
-    /**
-     * Kiểm tra biển số xe đã tồn tại hay chưa.
-     * @return true nếu đã tồn tại, false nếu chưa
-     */
+    // Kiểm tra biển số xe đã tồn tại hay chưa
     public boolean checkLicensePlate(String licensePlate) {
         boolean exists = false;
         String sql = "SELECT carId FROM tblcar WHERE licensePlate = ?";
@@ -29,24 +26,6 @@ public class CarDAO extends DAO {
         return exists;
     }
 
-    /**
-     * Thêm xe mới vào CSDL.
-     * @param car Đối tượng xe cần thêm
-     * @param UserId ID của khách hàng sở hữu xe
-     */
-//    public void addCar(Car car, int UserId) {
-//        String sql = "INSERT INTO tblcar (licensePlate, model, status, UserId) VALUES (?, ?, ?, ?)";
-//        try (PreparedStatement ps = con.prepareStatement(sql)) {
-//            ps.setString(1, car.getLicensePlate());
-//            ps.setString(2, car.getModel());
-//            ps.setString(3, car.getStatus());
-//            ps.setInt(4, UserId); // Gắn xe với khách hàng
-//
-//            ps.executeUpdate();
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//    }
     public boolean addCar(Car car, int UserId) {
         String sql = "INSERT INTO tblcar (licensePlate, model, status, UserId) VALUES (?, ?, ?, ?)";
         try (PreparedStatement ps = con.prepareStatement(sql)) {
@@ -56,11 +35,11 @@ public class CarDAO extends DAO {
             ps.setInt(4, UserId);
 
             int rowsAffected = ps.executeUpdate();
-            return rowsAffected > 0; // Trả về true nếu thêm được ít nhất 1 dòng
+            return rowsAffected > 0;
         } catch (Exception e) {
             e.printStackTrace();
-            System.out.println("LỖI SQL KHI THÊM XE: " + e.getMessage()); // In lỗi rõ hơn
-            return false; // Trả về false nếu có lỗi
+            System.out.println("LỖI SQL KHI THÊM XE: " + e.getMessage());
+            return false;
         }
     }
 }

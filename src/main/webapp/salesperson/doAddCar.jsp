@@ -7,12 +7,11 @@
 <%
     request.setCharacterEncoding("UTF-8");
 
-    // --- PHẦN 1: XỬ LÝ API TÌM KIẾM (AJAX) ---
+    // Xử lý api tìm kiếm (AJAX)
     String action = request.getParameter("action");
 
     if ("search".equals(action)) {
-        // Nếu action là search, ta trả về JSON và dừng file tại đây
-        response.setContentType("application/json"); // Đặt kiểu trả về là JSON
+        response.setContentType("application/json");
         String phoneSearch = request.getParameter("phoneNumber");
 
         CustomerDAO dao = new CustomerDAO();
@@ -20,7 +19,7 @@
 
         String jsonResponse = "";
         if (c != null) {
-            // Tìm thấy khách -> Trả về JSON thông tin
+            // Tìm thấy khách hàng, trả về JSON thông tin
             jsonResponse = "{" +
                     "\"found\": true," +
                     "\"fullname\": \"" + c.getFullname() + "\"," +
@@ -32,11 +31,10 @@
         }
 
         out.print(jsonResponse);
-        return; // QUAN TRỌNG: Dừng xử lý tại đây, không chạy xuống phần thêm xe
+        return;
     }
 
-    // --- PHẦN 2: XỬ LÝ FORM THÊM XE (POST) ---
-    // (Phần này chỉ chạy khi bấm nút Save)
+    // xử lý form thêm xe
 
     String phoneNumber = request.getParameter("phoneNumber");
     String licensePlate = request.getParameter("licensePlate");
@@ -75,22 +73,11 @@
             newCar.setModel(model);
             newCar.setStatus(status);
 
-//            carDAO.addCar(newCar, customer.getUserId());
+            carDAO.addCar(newCar, customer.getUserId());
 
-            // Thành công
-//            session.setAttribute("message", "Thêm xe thành công!");
-//            response.sendRedirect("ManageCar.jsp");
-            boolean isAdded = carDAO.addCar(newCar, customer.getUserId());
-
-            if (isAdded) {
-                // Thành công thực sự
-                session.setAttribute("message", "Thêm xe thành công!");
-                response.sendRedirect("SalespersonHome.jsp");
-            } else {
-                // Thất bại do lỗi SQL (ví dụ: ID khách hàng không khớp khóa ngoại)
-                request.setAttribute("error", "Lỗi hệ thống: Không thể lưu xe vào CSDL. Hãy kiểm tra lại log server!");
-                request.getRequestDispatcher("AddCar.jsp").forward(request, response);
-            }
+//             Thành công
+            session.setAttribute("message", "Thêm xe thành công!");
+            response.sendRedirect("SalespersonHome.jsp");
         }
     }
 %>
